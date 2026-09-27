@@ -109,3 +109,7 @@ API-facing camel-case result payload.
 ## License
 
 MIT
+
+## Additional implementation
+
+The related BriefRunner project is preserved as a self-contained variant under [`variants/automatom-briefrunner/`](variants/automatom-briefrunner/). See the [consolidation index](CONSOLIDATED_PROJECTS.md).
