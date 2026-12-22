@@ -1,5 +1,7 @@
 # Automatom — BriefRunner
 
+[See a sample brief](#demo) · [Run locally](#quick-start) · [Verify the workflow](#verification)
+
 **A Professional Agent that turns repetitive requests into reviewable background briefs.**
 
 Automatom is a small, inspectable workflow runtime for professionals who repeat
