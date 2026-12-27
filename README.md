@@ -11,6 +11,10 @@ competitor brief,” gathers bounded context, drafts a structured brief, and
 stops at an explicit human approval boundary before any notification could be
 sent.
 
+![Automatom quick reference showing how to draft a weekly brief](docs/previews/quick-reference.jpg)
+
+*Quick reference · Save [the interactive guide](docs/previews/guide.html) and open it locally to copy the example. Follow the setup steps below first.*
+
 ## Inspect a draft without sending it
 
 ```mermaid
