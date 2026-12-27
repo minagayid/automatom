@@ -2,7 +2,7 @@
 
 [See a sample brief](#demo) · [Run locally](#quick-start) · [Verify the workflow](#verification)
 
-**A Professional Agent that turns repetitive requests into reviewable background briefs.**
+**An agent that turns repetitive requests into reviewable background briefs.**
 
 Automatom is a small, inspectable workflow runtime for professionals who repeat
 the same research and status-reporting work every week. Its hackathon agent,
@@ -10,6 +10,18 @@ the same research and status-reporting work every week. Its hackathon agent,
 competitor brief,” gathers bounded context, drafts a structured brief, and
 stops at an explicit human approval boundary before any notification could be
 sent.
+
+## Inspect a draft without sending it
+
+```mermaid
+flowchart LR
+    A["Weekly request"] --> B["Context"] --> C["Draft brief"]
+    C --> D["Human review"]
+    style A fill:#16324f,stroke:#16324f,color:#fff
+    style C fill:#d1fae5,stroke:#0f766e,color:#134e4a
+```
+
+Start the local service with its default settings, then send the sample request to `/demo-runs`. Check the draft and the approval step before considering any notification. The local example needs no cloud credentials.
 
 ## Why this matters
 
