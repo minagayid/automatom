@@ -11,7 +11,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Optional
 
-import aiosqlite
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import aiosqlite
 
 DB_PATH = Path(__file__).with_name("automatom.db")
 
@@ -198,6 +201,7 @@ class AsyncStore:
 
     @contextmanager
     def _connection(self) -> Iterator[aiosqlite.Connection]:
+        import aiosqlite
         conn = aiosqlite.connect(self.path)
         conn.row_factory = aiosqlite.Row
         try:

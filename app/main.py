@@ -27,11 +27,12 @@ from schemas import (
     WorkflowStep,
     WorkflowTrigger,
 )
-from services import records
+from services.records import Store
 from strands_runtime import ProfessionalBriefAgent, result_payload
 
 app = FastAPI(title="Automatom")
 professional_agent = ProfessionalBriefAgent()
+records = Store()
 
 
 class CreateWorkflowRequest(BaseModel):
@@ -131,11 +132,10 @@ async def create_workflow(req: CreateWorkflowRequest):
 
     records.insert_workflow(workflow_uid, workflow)
 
-    return Workflow.model_construct(
-        **workflow.model_dump(),
-        schemaUid=f"{Workflow.model_fields['schemaUid'].default}:{workflow_uid[:8]}",
-        taskTriggerUid=_stable_uid("trig", intent_text),
-    )
+    return workflow.model_copy(update={
+        "schemaUid": f"{workflow.schemaUid}:{workflow_uid[:8]}",
+        "taskTriggerUid": _stable_uid("trig", intent_text),
+    })
 
 
 @app.post("/runs", response_model=Run)

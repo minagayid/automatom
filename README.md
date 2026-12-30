@@ -54,13 +54,13 @@ This architecture follows the Strands Agents SDK pattern of composing an
 
 ```bash
 cd app
-python -m pip install -e .
+python -m pip install -e ".[test]"
 uvicorn main:app --reload --port 8000
 ```
 
-The Strands and AWS dependencies are included for the cloud-backed path. For
+Use Python 3.11 or later in an isolated environment. For
 the deterministic local demo, no AWS credentials are needed. To opt into the
-Strands path, set `AUTOMATOM_AGENT_MODE=strands`, `STRANDS_MODEL_ID` (for
+Strands path, install `python -m pip install -e ".[cloud]"` in `app/` and set `AUTOMATOM_AGENT_MODE=strands`, `STRANDS_MODEL_ID` (for
 example `amazon.nova-lite-v1:0`), and `AWS_REGION`.
 
 ## Demo
@@ -71,18 +71,19 @@ curl -X POST http://localhost:8000/demo-runs \
   -d '{"intent":"Prepare a weekly competitor brief"}'
 ```
 
-Poll the returned `runUid`:
+In a second terminal, set `RUN_UID` to the returned `runUid` and poll the run.
 
 ```bash
-curl http://localhost:8000/runs/<runUid>
+RUN_UID='replace-with-the-returned-runUid'
+curl "http://localhost:8000/runs/${RUN_UID}"
 ```
 
-The completed `result` contains `agentMode`, `brief`,
+Decode the completed `result` string as JSON to read `agentMode`, `brief`,
 `notificationStatus: "pending_approval"`, `approvalRequired: true`, and
 `sent: false`. After reviewing the brief, approve it explicitly:
 
 ```bash
-curl -X POST http://localhost:8000/runs/<runUid>/approve
+curl -X POST "http://localhost:8000/runs/${RUN_UID}/approve"
 ```
 
 Approval is intentionally a state transition, not an automatic outbound
@@ -110,8 +111,10 @@ sandboxed execution, audit logging, and an authenticated approval workflow.
 
 ## Verification
 
+Run from the repository root in the same environment used for setup.
+
 ```bash
-python -m unittest -v tests.test_strands_runtime tests.test_demo_contract
+python -m unittest discover -s tests -v
 ```
 
 The tests cover the offline brief contract, the approval transition, and the
@@ -121,8 +124,8 @@ API-facing camel-case result payload.
 
 - Track: **Professional Agents**
 - SDK: **Strands Agents SDK** with an optional Amazon Bedrock model
-- Architecture diagram: `output/automatom-brief-runner-architecture.pdf`
-- Demo video: `output/automatom-brief-runner-demo.webm`
+- Architecture diagram: [PDF](all_things_agentic_architecture.pdf)
+- Demo video: [WebM](automatom-hackathon-demo.webm)
 
 ## License
 
